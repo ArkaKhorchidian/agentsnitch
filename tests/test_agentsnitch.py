@@ -89,6 +89,15 @@ def test_paths():
     assert not outside("C:\\Users\\me\\proj\\..\\proj\\a.py", "c:\\users\\me\\proj")
 
 
+def test_short_path(monkeypatch, tmp_path):
+    home = tmp_path / "al"
+    monkeypatch.setattr(cli.Path, "home", staticmethod(lambda: home))
+    assert cli.short_path(str(home)) == "~"
+    assert cli.short_path(str(home / ".ssh" / "id_rsa")) == "~" + str(home / ".ssh" / "id_rsa")[len(str(home)):]
+    assert cli.short_path(str(tmp_path / "alice" / "notes.txt")) == str(tmp_path / "alice" / "notes.txt")
+    assert cli.short_path("cat ~/.env") == "cat ~/.env"
+
+
 def test_programs():
     assert programs("cd app && FOO=1 npm test | tee out.log; for f in *; do echo $f; done") == ["npm", "tee"]
 
