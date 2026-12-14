@@ -58,7 +58,7 @@ COMMAND_RULES = [
     R("keychain", "Read the keychain / password store", HIGH, r"\bsecurity\s+(find|dump)-(generic|internet)-password|"
       r"\bsecret-tool\s+lookup|\bpass\s+show\b|\bop\s+(read|item\s+get)\b|\bgh\s+auth\s+token\b|cmdkey\s+/list",
       "pulls secrets out of your password store"),
-    R("dotenv", "Read a .env file", MEDIUM, r"(^|[\s/'\"])\.env(\.\w+)?\b(?!\.example|\.sample|\.template)",
+    R("dotenv", "Read a .env file", MEDIUM, r"(^|[\s/'\"])\.env(?!\.(example|sample|template|dist)\b)(\.\w+)?\b",
       "usually holds API keys"),
     R("env-dump", "Dumped all environment variables", MEDIUM, r"(^|[;&|]\s*)(printenv|env|set|export\s+-p)\s*($|[|>;&])",
       "prints every secret in your environment"),
