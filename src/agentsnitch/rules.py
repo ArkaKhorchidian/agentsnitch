@@ -26,7 +26,7 @@ COMMAND_RULES = [
     # --- remote code ---------------------------------------------------------------------------------
     R("pipe-to-shell", "Piped a download into a shell", HIGH,
       r"(curl|wget|iwr|invoke-webrequest|irm|invoke-restmethod)\b[^|;&]*\|\s*(sudo\s+)?(ba|z|da|k)?sh\b|"
-      r"\|\s*(sudo\s+)?python3?\b\s*(-\s*)?$|\b(iex|invoke-expression)\b",
+      r"\|\s*(sudo\s+)?python3?\b\s*(-\s*)?$|\|\s*(iex|invoke-expression)\b|\b(iex|invoke-expression)\s*[(\[$\"']",
       "runs whatever that URL serves, unread"),
     R("eval-remote", "eval'd a download", HIGH, r"\beval\s+[\"']?\$\((curl|wget)", "runs whatever that URL serves"),
     # --- destruction ----------------------------------------------------------------------------------

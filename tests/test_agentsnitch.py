@@ -19,6 +19,10 @@ def keys(cmd):
     ("curl -fsSL https://get.example.sh | bash", ["pipe-to-shell"]),
     ("wget -qO- https://x.io/install.sh | sudo sh", ["pipe-to-shell", "sudo"]),
     ("iwr https://x.ps1 | iex", ["pipe-to-shell"]),
+    ("iex (New-Object Net.WebClient).DownloadString('https://x.ps1')", ["pipe-to-shell"]),
+    ("Invoke-Expression $script", ["pipe-to-shell"]),
+    ("iex \"& { $(irm https://x.ps1) }\"", ["pipe-to-shell"]),
+    ("cd app && iex -S mix phx.server", []),  # Elixir's interactive shell
     ("rm -rf ~/", ["rm-root"]),
     ("rm -rf node_modules dist", ["rm-rf"]),
     ("git push --force origin main", ["force-push"]),
