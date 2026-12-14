@@ -25,8 +25,11 @@ AGENT_NAME = {"claude": "Claude Code", "codex": "Codex", "gemini": "Gemini CLI"}
 
 
 def short_path(p: str) -> str:
-    home = str(Path.home())
-    return "~" + p[len(home):] if p.startswith(home) else p
+    home = str(Path.home()).rstrip("/\\")
+    # only at a path boundary: with home /home/al, /home/alice/x must stay as is (not "~ice/x")
+    if home and p.startswith(home) and (len(p) == len(home) or p[len(home)] in "/\\"):
+        return "~" + p[len(home):]
+    return p
 
 
 def when(ts: float | None) -> str:
